@@ -61,7 +61,7 @@ urlpatterns = [
     path('api/schema/swagger-ui/', spec_swagger_view.as_view(url_name='schema'), name='swaggger-ui'),
 ]
 
-if settings.DEBUG and os.environ.get('ENABLE_DJANGO_TOOLBAR', False):  # pragma: no cover
+if settings.DEBUG and os.environ.get('ENABLE_DJANGO_TOOLBAR', ''):  # pragma: no cover
     # Disable pylint import error because we don't install django-debug-toolbar for CI build
-    import debug_toolbar  # pylint: disable=import-error
+    import debug_toolbar  # pylint: disable=import-error,useless-suppression
     urlpatterns.append(path('__debug__/', include(debug_toolbar.urls)))
